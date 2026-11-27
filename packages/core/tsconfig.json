@@ -1,1 +1,6 @@
-{ "extends": "../../tsconfig.base.json", "include": ["src"] }
+{
+  "extends": "../../tsconfig.base.json",
+  // `URL` and `Intl` come from the JS runtime (Node, browsers, extension workers) — no DOM APIs.
+  "compilerOptions": { "types": ["node"] },
+  "include": ["src", "vitest.config.ts"]
+}

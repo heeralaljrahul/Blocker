@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply bg-cream font-sans text-forest antialiased; }
+  :focus-visible { outline: 3px solid theme("colors.forest.DEFAULT"); outline-offset: 2px; border-radius: 8px; }
+  .on-dark :focus-visible { outline-color: theme("colors.lime"); }
+  button:disabled { cursor: not-allowed; }
+}
+
+@layer components {
+  .panel { @apply rounded-card bg-sage p-5 sm:p-6; }
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-pill px-5 font-semibold transition-colors duration-fast; }
+  .btn-primary { @apply btn bg-forest text-cream hover:bg-forest-deep disabled:bg-moss/60; }
+  .btn-secondary { @apply btn border-2 border-forest text-forest hover:bg-sage-deep disabled:border-moss/40 disabled:text-moss/70 disabled:hover:bg-transparent; }
+  .btn-ghost { @apply btn min-h-[36px] px-3 text-sm text-forest hover:bg-sage-deep; }
+  .chip { @apply inline-flex min-h-[36px] items-center gap-1.5 rounded-pill border-2 px-3.5 text-sm font-semibold transition-colors duration-fast; }
+  .chip-off { @apply chip border-sage-deep bg-cream text-forest hover:border-forest; }
+  .chip-on { @apply chip border-forest bg-forest text-cream; }
+  .field { @apply min-h-[44px] w-full rounded-sm border-2 border-sage-deep bg-cream px-3 text-forest placeholder:text-moss/80 focus:border-forest focus:outline-none; }
+  .label { @apply text-xs font-semibold uppercase tracking-[0.12em] text-moss; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

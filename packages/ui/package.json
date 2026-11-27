@@ -8,8 +8,14 @@
   "exports": {
     ".": "./index.ts",
     "./tokens": "./tokens.ts",
-    "./tailwind-preset": "./tailwind-preset.ts"
+    "./tailwind-preset": "./tailwind-preset.ts",
+    "./brand": "./brand.ts"
   },
-  "scripts": { "typecheck": "tsc --noEmit" },
-  "devDependencies": { "typescript": "5.9.3", "tailwindcss": "3.4.17" }
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "tailwindcss": "3.4.17"
+  }
 }

@@ -2,14 +2,20 @@
   "name": "focus-blocker",
   "private": true,
   "packageManager": "pnpm@10.28.0",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "turbo run dev --filter=@app/web",
     "build": "turbo run build",
     "start": "pnpm --filter @app/web start",
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",
-    "lint": "turbo run lint"
+    "lint": "turbo run lint",
+    "desktop": "pnpm --filter @app/desktop dev",
+    "desktop:build": "pnpm --filter @app/desktop tauri:build",
+    "desktop:preview": "pnpm --filter @app/desktop preview:web",
+    "test:engine": "cargo test --manifest-path apps/desktop/Cargo.toml -p lull-engine"
   },
   "devDependencies": {
     "turbo": "2.11.13",
