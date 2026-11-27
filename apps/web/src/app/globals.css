@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-cream text-forest font-sans antialiased;
+  }
+  ::selection {
+    @apply bg-lime text-forest-deep;
+  }
+  /* Visible, consistent focus ring everywhere. */
+  :focus-visible {
+    outline: 3px solid theme("colors.forest.DEFAULT");
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: theme("colors.lime");
+  }
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-page px-4 sm:px-6 lg:px-8;
+  }
+  .card {
+    @apply rounded-card bg-sage p-6 sm:p-8;
+  }
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-pill px-6 py-3 text-base font-semibold transition-colors duration-fast;
+  }
+  .btn-primary {
+    @apply btn bg-forest text-cream hover:bg-forest-deep;
+  }
+  .btn-secondary {
+    @apply btn border-2 border-forest text-forest hover:bg-sage;
+  }
+  .eyebrow {
+    @apply text-sm font-semibold uppercase tracking-[0.14em] text-moss;
+  }
+  .h-section {
+    @apply font-display text-[2.25rem] leading-[1.1] tracking-tight sm:text-5xl;
+  }
+}
+
+/* Calm fade/rise on scroll — pure CSS, zero JS, no layout shift (transform/opacity only).
+   Browsers without scroll-driven animations simply show content immediately. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
