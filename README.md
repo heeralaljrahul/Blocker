@@ -14,18 +14,21 @@ packages/
 ```
 
 ## Requirements
-Node ≥ 20 and pnpm 10 (`corepack enable`).
+Node ≥ 20 and pnpm 10 (`corepack enable`). Commands are listed one per line so they work in
+Windows PowerShell 5.1, which doesn't support `&&`.
 
 ## Phase 1 — Landing page
 
 ```bash
-pnpm install && pnpm dev        # http://localhost:3000
+pnpm install
+pnpm dev                        # http://localhost:3000
 ```
 
 Production build:
 
 ```bash
-pnpm build && pnpm start
+pnpm build
+pnpm start
 ```
 
 Tests / typecheck:
